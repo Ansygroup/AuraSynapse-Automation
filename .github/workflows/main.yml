@@ -10,11 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
       - name: Setup Environment
-        run: |
-          pip install shopify-python-api supliful google-generativeai
+        run: pip install shopify-python-api requests google-generativeai
 
       - name: Run Neural Engine
         env:
