@@ -1,0 +1,24 @@
+name: AuraSynapse Master Pipeline
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  auto-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Setup Environment
+        run: |
+          pip install shopify-python-api supliful google-generativeai
+
+      - name: Run Neural Engine
+        env:
+          SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
+          SUPLIFUL_API_KEY: ${{ secrets.SUPLIFUL_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python Manager_v1.py
